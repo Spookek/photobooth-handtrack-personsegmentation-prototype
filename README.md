@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PhotoBooth PoC — Gesture Navigation + Person Segmentation
+
+A Next.js web application that creates an interactive photo booth experience with real-time person segmentation and gesture-based navigation.
+
+## Features
+
+- **Real-time webcam preview** with person segmentation (MediaPipe Selfie Segmentation)
+- **Hand gesture navigation** using handtrack.js:
+  - Move hand to left/right zones to navigate between frames
+  - Hold hand steady in center for 5 seconds to capture a photo
+- **Composited image output** (background → segmented person → frame overlay)
+- **Multiple backgrounds and frames** to choose from
+- **Keyboard fallback controls** for accessibility
+
+## Tech Stack
+
+- **Next.js 16** with React 19
+- **MediaPipe Tasks Vision** for person segmentation
+- **handtrack.js** for hand detection
+- **TypeScript** for type safety
+- **TailwindCSS** for styling
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- A webcam
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Controls
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Gesture Controls
+| Action | Gesture |
+|--------|---------|
+| Navigate frames left | Move hand to left 30% of screen |
+| Navigate frames right | Move hand to right 30% of screen |
+| Capture photo | Hold hand steady in center for 5 seconds |
 
-## Learn More
+### Keyboard Controls
+| Key | Action |
+|-----|--------|
+| ← / → | Navigate frames |
+| Shift + ← / → | Navigate backgrounds |
+| Space / Enter | Capture photo |
+| D | Download captured photo |
 
-To learn more about Next.js, take a look at the following resources:
+## App States
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **BOOT** - Loading models (camera, hand tracking, segmentation)
+2. **READY** - Live preview running, accepting gestures
+3. **NAV_COOLDOWN** - Brief cooldown after navigation
+4. **HOLD_TO_START** - User holding hand in center (progress ring shown)
+5. **COUNTDOWN** - 3...2...1 countdown before capture
+6. **CAPTURED** - Photo captured, showing result with Retake/Download options
+7. **ERROR** - No camera permission or model loading failure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Visual Composition
 
-## Deploy on Vercel
+The rendering pipeline layers in order:
+1. Background image (selected from carousel)
+2. Segmented person (webcam pixels masked by segmentation)
+3. Frame overlay (PNG/SVG with transparent center)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+├── components/
+│   └── PhotoBooth.tsx    # Main photo booth component
+├── data/
+│   └── assets.ts         # Frame and background definitions
+├── hooks/
+│   ├── useWebcam.ts          # Webcam capture hook
+│   ├── useHandTracking.ts    # Hand detection hook
+│   ├── useSegmentation.ts    # Person segmentation hook
+│   └── useGestureRecognition.ts  # Gesture state machine
+├── types/
+│   └── index.ts          # TypeScript type definitions
+└── page.tsx              # Main page
+public/
+├── backgrounds/          # Background images (SVG)
+└── frames/              # Frame overlays (SVG)
+```
+
+## Configuration
+
+Default settings can be modified in `app/types/index.ts`:
+
+```typescript
+export const DEFAULT_CONFIG: PhotoBoothConfig = {
+  navDebounceMs: 800,        // Cooldown between navigation gestures
+  holdDurationMs: 5000,      // Time to hold for capture (5 seconds)
+  countdownSeconds: 3,       // Countdown before capture
+  leftZoneThreshold: 0.3,    // Left 30% of screen
+  rightZoneThreshold: 0.7,   // Right 30% of screen (70%+)
+  holdStabilityThreshold: 30, // Max movement (pixels) during hold
+  targetFps: 30,
+};
+```
+
+## Browser Compatibility
+
+- Chrome (recommended)
+- Firefox
+- Edge
+- Safari (may require permissions)
+
+## Performance Targets
+
+- 24-30 fps on decent laptop
+- Graceful degradation:
+  - If segmentation model not ready → shows raw webcam + frame + background
+  - If hand model not ready → keyboard fallback available
+
+## License
+
+MIT

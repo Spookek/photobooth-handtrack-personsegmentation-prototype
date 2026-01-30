@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- Classic golden frame with transparent center -->
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f4e5a3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer frame -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#goldGrad)"/>
+  
+  <!-- Inner transparent area -->
+  <rect x="40" y="40" width="1200" height="640" fill="transparent" stroke="#8b6914" stroke-width="4"/>
+  
+  <!-- Cut out center (transparent) -->
+  <rect x="40" y="40" width="1200" height="640" fill="black" fill-opacity="0"/>
+  
+  <!-- Decorative corners -->
+  <path d="M40,40 L120,40 L120,50 L50,50 L50,120 L40,120 Z" fill="#8b6914"/>
+  <path d="M1240,40 L1160,40 L1160,50 L1230,50 L1230,120 L1240,120 Z" fill="#8b6914"/>
+  <path d="M40,680 L120,680 L120,670 L50,670 L50,600 L40,600 Z" fill="#8b6914"/>
+  <path d="M1240,680 L1160,680 L1160,670 L1230,670 L1230,600 L1240,600 Z" fill="#8b6914"/>
+  
+  <!-- Make center transparent by using a mask approach - the area inside should show through -->
+  <rect x="44" y="44" width="1192" height="632" fill="rgba(0,0,0,0)"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- Elegant frame with ornate corners -->
+  <defs>
+    <linearGradient id="elegantGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Frame borders -->
+  <rect x="0" y="0" width="1280" height="25" fill="url(#elegantGrad)"/>
+  <rect x="0" y="695" width="1280" height="25" fill="url(#elegantGrad)"/>
+  <rect x="0" y="0" width="25" height="720" fill="url(#elegantGrad)"/>
+  <rect x="1255" y="0" width="25" height="720" fill="url(#elegantGrad)"/>
+  
+  <!-- Inner gold accent line -->
+  <rect x="25" y="25" width="1230" height="2" fill="#c9a227"/>
+  <rect x="25" y="693" width="1230" height="2" fill="#c9a227"/>
+  <rect x="25" y="25" width="2" height="670" fill="#c9a227"/>
+  <rect x="1253" y="25" width="2" height="670" fill="#c9a227"/>
+  
+  <!-- Corner ornaments -->
+  <g fill="#c9a227">
+    <!-- Top left -->
+    <circle cx="25" cy="25" r="15"/>
+    <path d="M10,25 Q25,10 40,25 Q25,40 10,25" fill="#c9a227"/>
+    <path d="M25,10 Q40,25 25,40 Q10,25 25,10" fill="#c9a227"/>
+    
+    <!-- Top right -->
+    <circle cx="1255" cy="25" r="15"/>
+    <path d="M1240,25 Q1255,10 1270,25 Q1255,40 1240,25" fill="#c9a227"/>
+    
+    <!-- Bottom left -->
+    <circle cx="25" cy="695" r="15"/>
+    <path d="M10,695 Q25,680 40,695 Q25,710 10,695" fill="#c9a227"/>
+    
+    <!-- Bottom right -->
+    <circle cx="1255" cy="695" r="15"/>
+    <path d="M1240,695 Q1255,680 1270,695 Q1255,710 1240,695" fill="#c9a227"/>
+  </g>
+  
+  <!-- Elegant text -->
+  <text x="640" y="16" font-family="Georgia, serif" font-size="12" fill="#c9a227" text-anchor="middle" letter-spacing="4">✦ ELEGANCE ✦</text>
+</svg>

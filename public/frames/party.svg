@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- Party frame with confetti and transparent center -->
+  
+  <!-- Frame border only (no fill in center) -->
+  <rect x="0" y="0" width="1280" height="30" fill="#ff6b6b"/>
+  <rect x="0" y="690" width="1280" height="30" fill="#ff6b6b"/>
+  <rect x="0" y="0" width="30" height="720" fill="#ff6b6b"/>
+  <rect x="1250" y="0" width="30" height="720" fill="#ff6b6b"/>
+  
+  <!-- Confetti dots -->
+  <circle cx="50" cy="50" r="8" fill="#ffd93d"/>
+  <circle cx="150" cy="20" r="6" fill="#6bcb77"/>
+  <circle cx="250" cy="45" r="10" fill="#4d96ff"/>
+  <circle cx="350" cy="15" r="7" fill="#ff6b6b"/>
+  <circle cx="450" cy="40" r="9" fill="#ffd93d"/>
+  <circle cx="550" cy="25" r="6" fill="#6bcb77"/>
+  <circle cx="650" cy="50" r="8" fill="#4d96ff"/>
+  <circle cx="750" cy="18" r="10" fill="#ff6b6b"/>
+  <circle cx="850" cy="35" r="7" fill="#ffd93d"/>
+  <circle cx="950" cy="45" r="9" fill="#6bcb77"/>
+  <circle cx="1050" cy="20" r="6" fill="#4d96ff"/>
+  <circle cx="1150" cy="40" r="8" fill="#ff6b6b"/>
+  <circle cx="1230" cy="55" r="7" fill="#ffd93d"/>
+  
+  <!-- Bottom confetti -->
+  <circle cx="80" cy="700" r="9" fill="#6bcb77"/>
+  <circle cx="180" cy="695" r="7" fill="#4d96ff"/>
+  <circle cx="280" cy="705" r="8" fill="#ff6b6b"/>
+  <circle cx="380" cy="698" r="6" fill="#ffd93d"/>
+  <circle cx="480" cy="702" r="10" fill="#6bcb77"/>
+  <circle cx="580" cy="695" r="7" fill="#4d96ff"/>
+  <circle cx="680" cy="708" r="9" fill="#ff6b6b"/>
+  <circle cx="780" cy="697" r="6" fill="#ffd93d"/>
+  <circle cx="880" cy="705" r="8" fill="#6bcb77"/>
+  <circle cx="980" cy="693" r="10" fill="#4d96ff"/>
+  <circle cx="1080" cy="700" r="7" fill="#ff6b6b"/>
+  <circle cx="1180" cy="695" r="9" fill="#ffd93d"/>
+  
+  <!-- Side confetti -->
+  <circle cx="15" cy="150" r="8" fill="#4d96ff"/>
+  <circle cx="20" cy="300" r="6" fill="#ffd93d"/>
+  <circle cx="10" cy="450" r="9" fill="#6bcb77"/>
+  <circle cx="18" cy="550" r="7" fill="#ff6b6b"/>
+  
+  <circle cx="1265" cy="180" r="7" fill="#ffd93d"/>
+  <circle cx="1260" cy="350" r="9" fill="#6bcb77"/>
+  <circle cx="1268" cy="480" r="6" fill="#4d96ff"/>
+  <circle cx="1262" cy="600" r="8" fill="#ff6b6b"/>
+  
+  <!-- Party text -->
+  <text x="640" y="22" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">🎉 PARTY TIME! 🎉</text>
+</svg>
